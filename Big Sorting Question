@@ -1,0 +1,115 @@
+
+
+#include <iostream>
+#include <string>
+#include <vector>
+using namespace std;
+
+// returns true if a is a smaller number than b
+bool smaller(const string& a, const string& b) {
+    if (a.length() != b.length()) {
+        return a.length() < b.length();
+    }
+    return a < b;
+}
+
+// sorts the part of nums from position start to position end
+void mergeSort(vector<string>& nums, int start, int end) {
+    // zero or one number is already sorted
+    if (start >= end) {
+        return;
+    }
+
+    // sort each half
+    int mid = (start + end) / 2;
+    mergeSort(nums, start, mid);
+    mergeSort(nums, mid + 1, end);
+
+    // combine the two sorted halves
+    vector<string> temp;
+    int i = start;
+    int j = mid + 1;
+
+    while (i <= mid && j <= end) {
+        if (smaller(nums[j], nums[i])) {
+            temp.push_back(nums[j]);
+            j++;
+        }
+        else {
+            temp.push_back(nums[i]);
+            i++;
+        }
+    }
+
+    // add whatever is left over
+    while (i <= mid) {
+        temp.push_back(nums[i]);
+        i++;
+    }
+    while (j <= end) {
+        temp.push_back(nums[j]);
+        j++;
+    }
+
+    // copy back into nums
+    for (int k = 0; k < (int)temp.size(); k++) {
+        nums[start + k] = temp[k];
+    }
+}
+
+// prints a list on one line
+void printList(const vector<string>& nums) {
+    for (int i = 0; i < (int)nums.size(); i++) {
+        cout << nums[i] << " ";
+    }
+    cout << endl;
+}
+
+// shows one example before and after sorting
+void showExample(string title, vector<string> nums) {
+    cout << title << endl;
+    cout << "  before: ";
+    printList(nums);
+    mergeSort(nums, 0, (int)nums.size() - 1);
+    cout << "  after:  ";
+    printList(nums);
+    cout << endl;
+}
+
+int main() {
+    showExample("1. Sample from the problem",
+        { "31415926535", "1", "3", "10", "3", "5" });
+
+    showExample("2. Fewer digits means smaller (9 comes before 10)",
+        { "100", "9", "10" });
+
+    showExample("3. Same number of digits",
+        { "532", "529", "531" });
+
+    showExample("4. Repeated numbers are all kept",
+        { "7", "2", "7", "2" });
+
+    showExample("5. Too big for int or long long",
+        { "100000000000000000000000000000",
+         "99999999999999999999999999999" });
+
+    showExample("6. Smallest list size: one number",
+        { "42" });
+
+    // the next two are too long to print, so only the result is described
+    cout << "7. Largest list size: 200,000 numbers" << endl;
+    vector<string> many;
+    for (int i = 200000; i >= 1; i--) {
+        many.push_back(to_string(i % 1000 + 1));  // 1 to 1000, to stay in the digit limit
+    }
+    mergeSort(many, 0, (int)many.size() - 1);
+    cout << "  first: " << many[0] << ", last: " << many[many.size() - 1] << endl<<endl;
+
+    cout << "8. A very long number (999,999 digits)" << endl;
+    vector<string> longOnes = { string(999999, '1'), "5" };
+    mergeSort(longOnes, 0, 1);
+    cout << "  first: " << longOnes[0]
+        << ", second has " << longOnes[1].length() << " digits"<< endl ;
+
+    return 0;
+}
