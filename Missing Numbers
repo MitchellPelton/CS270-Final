@@ -1,0 +1,59 @@
+
+#include <iostream>
+#include <string>
+#include <vector>
+using namespace std;
+
+// returns the missing numbers from smallest to largest
+vector<int> missingNumbers(vector<int> arr, vector<int> brr) {
+    // one counter for each possible number, all starting at 0
+    vector<int> count(10001, 0);
+
+    for (int i = 0; i < (int)brr.size(); i++) {
+        count[brr[i]]++;
+    }
+    for (int i = 0; i < (int)arr.size(); i++) {
+        count[arr[i]]--;
+    }
+
+    // going from small to large means the answer is already sorted
+    vector<int> missing;
+    for (int i = 1; i <= 10000; i++) {
+        if (count[i] > 0) {
+            missing.push_back(i);
+        }
+    }
+    return missing;
+}
+
+// prints a list on one line
+void printList(const vector<int>& nums) {
+    for (int i = 0; i < (int)nums.size(); i++) {
+        cout << nums[i] << " ";
+    }
+    cout << endl;
+}
+
+// shows one example and its answer
+void showExample(string title, vector<int> arr, vector<int> brr) {
+    cout << title << endl;
+    cout << "  arr:     ";
+    printList(arr);
+    cout << "  brr:     ";
+    printList(brr);
+    cout << "  missing: ";
+    printList(missingNumbers(arr, brr));
+    cout << endl;
+}
+
+int main() {
+    showExample("1. Example from the problem description",
+        { 7, 2, 5, 3, 5, 3 },
+        { 7, 2, 5, 4, 6, 3, 5, 3 });
+
+    showExample("2. Sample input from the problem",
+        { 203, 204, 205, 206, 207, 208, 203, 204, 205, 206 },
+        { 203, 204, 204, 205, 206, 207, 205, 208, 203, 206, 205, 206, 204 });
+
+    return 0;
+}
