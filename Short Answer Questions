@@ -1,0 +1,16 @@
+1. An algorithm is a set of clear steps used to solve a problem, where we take an input and produce an output. We need to learn asymptotic notations because they show how the running time or memory grows as the input gets bigger. 
+This helps us compare algorithms without depending on how fast the computer is. For example, merge sort takes O(n log n) time while bubble sort takes O(n^2) in the worst case, so merge sort is better for large lists.
+
+2. An upper bound means the running time grows no faster than a certain rate when the input is large, and we write it with Big O. A lower bound means the running time grows at least as fast as a certain rate, and it is called Big Omega.
+For example, when searching a list one item at a time, the worst case is O(n) because we may check every item. The best case takes constant time because the item could be the first one.
+
+3. This graph is for #3 where if the number on the left points to a number above there is a 1 if not there is a 0 so for example 1 points to 6 and only 6 so the first row only has a 1 under 6
+    1  2  3  4  5  6
+1   0  0  0  0  0  1
+2   1  0  0  0  1  0
+3   0  1  0  0  1  0
+4   0  0  0  0  0  1
+5   1  0  1  1  0  1
+6   1  1  0  0  1  0
+
+4. The shortest path from K-L is K-c-b-L which adds up to 8 which is the lowest of any path from K-L the numbers added are 2+5+1=8 from the route to end up at L.
